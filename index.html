@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr win09 - Online Trading & Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* মূল স্টাইল */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            padding-bottom: 70px;
+        }
+
+        /* হেডার */
+        header {
+            background: linear-gradient(180deg, #ffc107, #e6af06);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo { font-size: 24px; font-weight: bold; color: #000; text-transform: uppercase; }
+        .wallet-top { background: #000; padding: 5px 15px; border-radius: 20px; font-size: 14px; color: #ffc107; }
+
+        /* ব্যানার */
+        .banner {
+            width: 95%;
+            margin: 15px auto;
+            height: 150px;
+            background: linear-gradient(45deg, #333, #444);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid #ffc107;
+        }
+
+        /* কুইক মেনু */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .menu-item {
+            text-align: center;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .menu-item i {
+            display: block;
+            font-size: 24px;
+            color: #ffc107;
+            margin-bottom: 5px;
+        }
+
+        /* গেম কার্ড সেকশন */
+        .section-title { padding: 0 15px; font-size: 18px; color: #ffc107; margin-top: 10px; }
+        
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 15px;
+        }
+
+        .game-card {
+            background: #2a2a2a;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .game-card img { width: 100%; height: 100px; object-fit: cover; }
+        .game-info { padding: 10px; text-align: center; font-size: 14px; }
+
+        /* ডিপোজিট উইন্ডো (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #222;
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #ffc107;
+        }
+
+        .payment-option {
+            background: #333;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        .btn-confirm {
+            background: #ffc107;
+            color: #000;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* বটম নেভিগেশন */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #111;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #333;
+        }
+
+        .nav-item { text-align: center; font-size: 12px; color: #888; text-decoration: none; }
+        .nav-item.active { color: #ffc107; }
+        .nav-item i { font-size: 20px; display: block; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Mr win09</div>
+        <div class="wallet-top">
+            <i class="fas fa-wallet"></i> ৳ <span id="balance">0.00</span>
+        </div>
+    </header>
+
+    <div class="banner">
+        <h2>জয়েন করুন Mr win09 এ! <br> <span style="font-size: 14px; color: #ffc107;">সবচেয়ে বিশ্বস্ত ট্রেডিং প্ল্যাটফর্ম</span></h2>
+    </div>
+
+    <div class="menu-grid">
+        <div class="menu-item" onclick="openDeposit()"><i class="fas fa-university"></i>ডিপোজিট</div>
+        <div class="menu-item"><i class="fas fa-hand-holding-usd"></i>উইথড্র</div>
+        <div class="menu-item"><i class="fas fa-gift"></i>বোনাস</div>
+        <div class="menu-item"><i class="fas fa-headset"></i>সাপোর্ট</div>
+    </div>
+
+    <div class="section-title">পপুলার গেমস</div>
+
+    <div class="game-grid">
+        <div class="game-card">
+            <img src="https://via.placeholder.com/150/ffc107/000000?text=Fortune+Gems" alt="Game">
+            <div class="game-info">Fortune Gems</div>
+        </div>
+        <div class="game-card">
+            <img src="https://via.placeholder.com/150/ffc107/000000?text=Aviator" alt="Game">
+            <div class="game-info">Aviator</div>
+        </div>
+        <div class="game-card">
+            <img src="https://via.placeholder.com/150/ffc107/000000?text=WinGo" alt="Game">
+            <div class="game-info">WinGo 30s</div>
+        </div>
+        <div class="game-card">
+            <img src="https://via.placeholder.com/150/ffc107/000000?text=Mines" alt="Game">
+            <div class="game-info">Mines Game</div>
+        </div>
+    </div>
+
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <span style="float:right; cursor:pointer" onclick="closeDeposit()">&times;</span>
+            <h3>ডিপোজিট করুন</h3>
+            
+            <div class="payment-option">
+                <span>bKash (Personal)</span>
+                <strong style="color:#ffc107">01873046713</strong>
+            </div>
+
+            <div class="payment-option">
+                <span>Nagad (Personal)</span>
+                <strong style="color:#ffc107">01863796311</strong>
+            </div>
+
+            <p style="font-size: 12px; color: #aaa;">* উপরের নাম্বারে সেন্ড মানি করে ট্রানজ্যাকশন আইডি নিচে দিন।</p>
+            
+            <input type="number" id="dep_amount" placeholder="টাকার পরিমাণ (৳)">
+            <input type="text" id="dep_trx" placeholder="ট্রানজ্যাকশন আইডি (TrxID)">
+            
+            <button class="btn-confirm" onclick="confirmDeposit()">কনফার্ম ডিপোজিট</button>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active"><i class="fas fa-home"></i>হোম</a>
+        <a href="#" class="nav-item"><i class="fas fa-gamepad"></i>গেমস</a>
+        <a href="#" class="nav-item" onclick="openDeposit()"><i class="fas fa-plus-circle"></i>ডিপোজিট</a>
+        <a href="#" class="nav-item"><i class="fas fa-user"></i>প্রোফাইল</a>
+    </div>
+
+    <script>
+        function openDeposit() {
+            document.getElementById('depositModal').style.display = 'flex';
+        }
+
+        function closeDeposit() {
+            document.getElementById('depositModal').style.display = 'none';
+        }
+
+        function confirmDeposit() {
+            let amount = document.getElementById('dep_amount').value;
+            let trx = document.getElementById('dep_trx').value;
+
+            if(amount === "" || trx === "") {
+                alert("সবগুলো তথ্য সঠিকভাবে দিন!");
+            } else {
+                alert("আপনার ডিপোজিট রিকোয়েস্ট জমা হয়েছে। অ্যাডমিন চেক করে ব্যালেন্স আপডেট করে দিবে।");
+                closeDeposit();
+            }
+        }
+    </script>
+</body>
+  </html>
+      

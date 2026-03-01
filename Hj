@@ -1,0 +1,73 @@
+<div id="game-container" style="background: #222; padding: 20px; border-radius: 15px; margin: 15px; border: 1px solid #ffc107;">
+    <h2 style="color: #ffc107;">WinGo 1 Min</h2>
+    
+    <div style="background: #000; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+        <p>বাকি সময়: <span id="timer" style="font-size: 24px; color: #ffc107; font-weight: bold;">01:00</span></p>
+        <p>ব্যালেন্স: ৳ <span id="user-balance">500.00</span></p>
+    </div>
+
+    <div class="bet-buttons" style="display: flex; justify-content: space-around;">
+        <button onclick="bet('Green')" style="background: #4caf50; color: white; padding: 15px; border: none; border-radius: 5px; cursor: pointer;">Green</button>
+        <button onclick="bet('Violet')" style="background: #9c27b0; color: white; padding: 15px; border: none; border-radius: 5px; cursor: pointer;">Violet</button>
+        <button onclick="bet('Red')" style="background: #f44336; color: white; padding: 15px; border: none; border-radius: 5px; cursor: pointer;">Red</button>
+    </div>
+    
+    <div id="result-display" style="margin-top: 20px; font-weight: bold; font-size: 18px;"></div>
+</div>
+
+<script>
+    let balance = 500.00;
+    let currentBet = { color: null, amount: 0 };
+    let timeLeft = 60;
+
+    function updateDisplay() {
+        document.getElementById('user-balance').innerText = balance.toFixed(2);
+    }
+
+    function bet(color) {
+        let amount = prompt(color + " এ কত টাকা ধরবেন?", "10");
+        amount = parseFloat(amount);
+
+        if (amount > balance) {
+            alert("আপনার পর্যাপ্ত ব্যালেন্স নেই!");
+        } else if (amount > 0) {
+            balance -= amount;
+            currentBet = { color: color, amount: amount };
+            updateDisplay();
+            alert(color + " এ ৳" + amount + " বেট সফল হয়েছে। সময় শেষ হওয়া পর্যন্ত অপেক্ষা করুন।");
+        }
+    }
+
+    // টাইমার এবং রেজাল্ট লজিক
+    setInterval(function() {
+        timeLeft--;
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        document.getElementById('timer').innerText = `0${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+        if (timeLeft <= 0) {
+            calculateResult();
+            timeLeft = 60; // রিসেট
+        }
+    }, 1000);
+
+    function calculateResult() {
+        const colors = ['Green', 'Red', 'Violet'];
+        const winColor = colors[Math.floor(Math.random() * colors.length)];
+        let resultMsg = "উইনার কালার: " + winColor;
+
+        if (currentBet.color === winColor) {
+            let winAmount = currentBet.amount * 2;
+            balance += winAmount;
+            resultMsg += " - আপনি ৳" + winAmount + " জিতেছেন!";
+        } else if (currentBet.color !== null) {
+            resultMsg += " - আপনি হেরেছেন।";
+        }
+
+        document.getElementById('result-display').innerHTML = resultMsg;
+        document.getElementById('result-display').style.color = (winColor === 'Green' ? '#4caf50' : '#f44336');
+        
+        currentBet = { color: null, amount: 0 }; // রিসেট বেট
+        updateDisplay();
+    }
+</script>

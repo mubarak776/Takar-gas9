@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr win09 - Color Trading</title>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: sans-serif; text-align: center; margin: 0; }
+        .header { background: #ffc107; color: black; padding: 15px; font-weight: bold; font-size: 20px; }
+        
+        /* টাইমার সেকশন */
+        .timer-box { background: #2a2a2a; padding: 20px; margin: 10px; border-radius: 10px; border-bottom: 3px solid #ffc107; }
+        #time-left { font-size: 30px; font-weight: bold; color: #ffc107; }
+
+        /* বেটিং বাটন */
+        .button-group { display: flex; justify-content: space-around; margin: 20px 0; }
+        .btn { padding: 15px 25px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 16px; color: white; }
+        .green { background: #4caf50; }
+        .violet { background: #9c27b0; }
+        .red { background: #f44336; }
+        .btn:disabled { background: #555; cursor: not-allowed; }
+
+        /* হিস্ট্রি টেবিল */
+        .history { width: 95%; margin: 20px auto; background: #222; border-radius: 10px; padding: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #333; font-size: 14px; }
+        .res-green { color: #4caf50; }
+        .res-red { color: #f44336; }
+    </style>
+</head>
+<body>
+
+    <div class="header">Mr win09 - Color Trading</div>
+
+    <div class="timer-box">
+        <div>বাকি সময় (Count Down)</div>
+        <div id="time-left">01:00</div>
+        <div style="margin-top:10px; font-size: 12px; color: #aaa;">Period: <span id="period-id">20240520001</span></div>
+    </div>
+
+    <h3>কালার সিলেক্ট করুন</h3>
+    <div class="button-group">
+        <button class="btn green" onclick="placeBet('Green')">Join Green</button>
+        <button class="btn violet" onclick="placeBet('Violet')">Join Violet</button>
+        <button class="btn red" onclick="placeBet('Red')">Join Red</button>
+    </div>
+
+    <div class="history">
+        <h4>গেম হিস্ট্রি (Game Record)</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Period</th>
+                    <th>Number</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody id="game-history">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        let timeLeft = 60;
+        let period = 20240520001;
+
+        // টাইমার ফাংশন
+        function startTimer() {
+            const timerDisplay = document.getElementById('time-left');
+            const buttons = document.querySelectorAll('.btn');
+
+            setInterval(() => {
+                timeLeft--;
+                
+                if (timeLeft <= 0) {
+                    generateResult();
+                    timeLeft = 60; // রিসেট ১ মিনিট
+                    period++;
+                    document.getElementById('period-id').innerText = period;
+                }
+
+                // শেষ ৫ সেকেন্ডে বেটিং বন্ধ
+                if (timeLeft <= 5) {
+                    buttons.forEach(b => b.disabled = true);
+                } else {
+                    buttons.forEach(b => b.disabled = false);
+                }
+
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                timerDisplay.innerText = `0${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+            }, 1000);
+        }
+
+        // বেট ধরার ফাংশন
+        function placeBet(color) {
+            let amount = prompt(color + " এর ওপর কত টাকা ট্রেড করবেন?", "100");
+            if (amount) {
+                alert(amount + " টাকা " + color + " এ ট্রেড সফল হয়েছে!");
+            }
+        }
+
+        // অটোমেটিক রেজাল্ট জেনারেশন লজিক
+        function generateResult() {
+            const colors = ['Red', 'Green', 'Red', 'Green', 'Violet']; // অটো জেনারেট
+            const numbers = Math.floor(Math.random() * 10);
+            const winColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const historyBody = document.getElementById('game-history');
+            const newRow = `<tr>
+                <td>${period}</td>
+                <td>${numbers}</td>
+                <td class="${winColor == 'Red' ? 'res-red' : 'res-green'}">${winColor}</td>
+            </tr>`;
+            
+            historyBody.insertAdjacentHTML('afterbegin', newRow);
+        }
+
+        window.onload = startTimer;
+    </script>
+
+</body>
+</html>
